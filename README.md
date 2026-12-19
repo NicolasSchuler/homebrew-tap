@@ -27,7 +27,7 @@ brew install --cask rangierplatz
 
 | Formula | Description | Platforms |
 | --- | --- | --- |
-| [`delgui`](https://github.com/NicolasSchuler/delgui) | A GUI for delta: paste two versions, see the real delta diff, merge them a click at a time | macOS (`arm64`, `x86_64`), Linux (`x86_64`) |
+| [`delgui`](https://github.com/NicolasSchuler/delgui) | Desktop GUI for delta diffs and click-by-click interactive merging | macOS (`arm64`, `x86_64`), Linux (`x86_64`) |
 | [`hpc-compose`](https://github.com/NicolasSchuler/hpc-compose) | Compose-like specs for single-allocation Slurm jobs across HPC runtime backends | macOS (`arm64`, `x86_64`), Linux (`arm64`, `x86_64`) |
 | [`taskvoice`](https://github.com/NicolasSchuler/taskwarrior-asr) | Voice and text task capture for Taskwarrior, scoped to your Git repo | macOS (`arm64`, `x86_64`), Linux (`arm64`, `x86_64`) |
 | [`trending-new`](https://github.com/NicolasSchuler/trending-new) | GitHub Trending and Best GitHub Repos in your terminal, minus repeats | macOS (`arm64`, `x86_64`), Linux (`arm64`, `x86_64`) |

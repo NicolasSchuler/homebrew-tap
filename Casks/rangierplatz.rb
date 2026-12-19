@@ -2,20 +2,24 @@ cask "rangierplatz" do
   version "0.1.0"
   sha256 "3b7d26f68b48792d18c57de5620435978a36e2edf770153e51d946659f53e7cb"
 
-  url "https://github.com/NicolasSchuler/trailer-simulator/releases/download/v#{version}/Rangierplatz-macOS-universal.dmg",
-      verified: "github.com/NicolasSchuler/trailer-simulator/"
+  url "https://github.com/NicolasSchuler/trailer-simulator/releases/download/v#{version}/Rangierplatz-macOS-universal.dmg"
   name "Rangierplatz"
   desc "First-person trailer simulator for German Klasse BE learners"
   homepage "https://nicolasschuler.github.io/trailer-simulator/"
 
-  depends_on macos: ">= :monterey"
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on macos: :monterey
 
   app "Rangierplatz.app"
 
   zap trash: [
-    "~/Library/WebKit/io.github.nicolasschuler.rangierplatz",
     "~/Library/Caches/io.github.nicolasschuler.rangierplatz",
     "~/Library/Preferences/io.github.nicolasschuler.rangierplatz.plist",
+    "~/Library/WebKit/io.github.nicolasschuler.rangierplatz",
   ]
 
   caveats <<~EOS

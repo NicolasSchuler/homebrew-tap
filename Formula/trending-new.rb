@@ -2,7 +2,11 @@ class TrendingNew < Formula
   desc "GitHub Trending and Best GitHub Repos in your terminal, minus repeats"
   homepage "https://github.com/NicolasSchuler/trending-new"
   license "MIT"
-  version "0.2.1"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   on_macos do
     on_arm do

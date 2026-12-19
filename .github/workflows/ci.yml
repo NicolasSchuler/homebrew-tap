@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-syntax:
+    name: Syntax and workflow security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check Ruby syntax
+        run: |
+          set -euo pipefail
+          for file in Formula/*.rb Casks/*.rb; do
+            ruby -c "$file"
+          done
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
+        with:
+          tool: actionlint
+      - name: Lint GitHub Actions workflows
+        run: actionlint
+      - name: Audit GitHub Actions security with zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+      - name: Scan commits for secrets with betterleaks
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+          archive="${tmp_dir}/betterleaks.tar.gz"
+          curl -fsSL \
+            https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_linux_x64.tar.gz \
+            -o "$archive"
+          echo "08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac  ${archive}" | sha256sum -c -
+          tar -xzf "$archive" -C "$tmp_dir" betterleaks
+          config_args=()
+          if [[ -f .betterleaks.toml ]]; then
+            config_args+=(--config .betterleaks.toml)
+          fi
+          if [[ "$EVENT_NAME" == "pull_request" && -n "$BASE_SHA" && -n "$HEAD_SHA" ]]; then
+            "$tmp_dir/betterleaks" git . "${config_args[@]}" --revision "${BASE_SHA}..${HEAD_SHA}" --no-banner --redact
+          elif [[ "$EVENT_NAME" == "push" && -n "$BEFORE_SHA" && "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            "$tmp_dir/betterleaks" git . "${config_args[@]}" --revision "${BEFORE_SHA}..${CURRENT_SHA}" --no-banner --redact
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            "$tmp_dir/betterleaks" git . "${config_args[@]}" --revision "HEAD~1..HEAD" --no-banner --redact
+          else
+            "$tmp_dir/betterleaks" git . "${config_args[@]}" --no-banner --redact
+          fi
+
+  brew-audit:
+    name: Homebrew style and audit
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Link tap into Homebrew and run style and audit
+        run: |
+          set -euo pipefail
+          tap_dir="$(brew --repository)/Library/Taps/nicolasschuler/homebrew-tap"
+          mkdir -p "$(dirname "$tap_dir")"
+          rm -rf "$tap_dir"
+          ln -s "$PWD" "$tap_dir"
+          if grep -qx trust <<< "$(HOMEBREW_NO_AUTO_UPDATE=1 brew commands --quiet)"; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew trust nicolasschuler/tap
+          fi
+          HOMEBREW_NO_AUTO_UPDATE=1 brew style nicolasschuler/tap
+          HOMEBREW_NO_AUTO_UPDATE=1 brew audit --strict --tap nicolasschuler/tap
