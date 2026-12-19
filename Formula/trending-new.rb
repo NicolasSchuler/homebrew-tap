@@ -1,6 +1,7 @@
 class TrendingNew < Formula
   desc "GitHub Trending and Best GitHub Repos in your terminal, minus repeats"
   homepage "https://github.com/NicolasSchuler/trending-new"
+  version "0.2.2"
   license "MIT"
 
   livecheck do
@@ -10,25 +11,25 @@ class TrendingNew < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.1/trending-new-macos-arm64.tar.gz"
-      sha256 "4118655ea2f3d44ca7373c8f4357a0c8f524de8f53a9d4a6ded228f136952a39"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.2/trending-new-macos-arm64.tar.gz"
+      sha256 "cec073059354cde8725549f78f2383db4d3b472127d35524b724870056872053"
     end
 
     on_intel do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.1/trending-new-macos-x86_64.tar.gz"
-      sha256 "d1df8c5227f61f249b0c5366a0a4972bfa8eff0a9301113f0a79d958e5ef97de"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.2/trending-new-macos-x86_64.tar.gz"
+      sha256 "db305e32d4e6fe1d532ab0294626139934eb8591d835bddb188bb367bf9f4939"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.1/trending-new-linux-arm64.tar.gz"
-      sha256 "34b50043f37cfe8ad7fd28302b3a81e0126f4ed3d91e244c09c4dae2deee8c15"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.2/trending-new-linux-arm64.tar.gz"
+      sha256 "c0915971032f9c9bea8d5614365198d33708b669b9a4067014aa4183eb59f9f8"
     end
 
     on_intel do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.1/trending-new-linux-x86_64.tar.gz"
-      sha256 "a4d1b18b3d995fefd509cc3c8014e9c2571180012388fed3a479ddd4fa270619"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.2.2/trending-new-linux-x86_64.tar.gz"
+      sha256 "40293868af10b7f34258fc7cffb5145e2308f1b01fde7b12dcee6cfa30d32e0c"
     end
   end
 
