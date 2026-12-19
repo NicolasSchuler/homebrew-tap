@@ -1,6 +1,7 @@
 class Taskvoice < Formula
   desc "Voice and text task capture for Taskwarrior, scoped to your Git repo"
   homepage "https://github.com/NicolasSchuler/taskwarrior-asr"
+  version "0.1.1"
   license "MIT"
 
   livecheck do
@@ -12,25 +13,25 @@ class Taskvoice < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.0/taskvoice-v0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "ade868b9e2e99ca8191616b15b1c7d76e004c5ed0fdb1efb0cdc17862754bf17"
+      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.1/taskvoice-v0.1.1-aarch64-apple-darwin.tar.gz"
+      sha256 "04838313cc03ac0395f61ec841e414491774ed8aba50fd15ffdbe6efe96af050"
     end
 
     on_intel do
-      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.0/taskvoice-v0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "1c524126a4ac919228657d4989625714d18e270ad83e637bdf0a98d7ac0b3af4"
+      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.1/taskvoice-v0.1.1-x86_64-apple-darwin.tar.gz"
+      sha256 "305e5aee500f8fcbefd8c1e799bd4118d394a3ca3b92d34613b4d09f0aa7cf25"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.0/taskvoice-v0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "2e71ff53f6027f0dd1ce8131cd9febfa10e7b75c96cb46ba34366ee9c5ea70f2"
+      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.1/taskvoice-v0.1.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "bdf227383bc8779dfd7ce99a900e91685d7341019977e6b5d2c13459021ce0cf"
     end
 
     on_intel do
-      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.0/taskvoice-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7634c3389a0b7aac009e043849247520ead8b812be0b612daa89b63b36b53038"
+      url "https://github.com/NicolasSchuler/taskwarrior-asr/releases/download/v0.1.1/taskvoice-v0.1.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "cfe45182c18e1c166711051671b2221030ae15a6798feffc1dc75fefac8a6d31"
     end
 
     depends_on "alsa-lib"
