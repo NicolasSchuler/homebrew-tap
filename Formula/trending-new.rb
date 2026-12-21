@@ -10,31 +10,32 @@ class TrendingNew < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.3.0/trending-new-macos-arm64.tar.gz"
-      sha256 "e66be56afda81b9bb2d01c25fd249b723ca04f29f69b86d7879fd343db530932"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.4.0/trending-new-macos-arm64.tar.gz"
+      sha256 "66965f274895f481cceb6f1a87d401a36ed97a1c962eac2d0260adf1b79f5b05"
     end
 
     on_intel do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.3.0/trending-new-macos-x86_64.tar.gz"
-      sha256 "f4e0b5c9dc0ca5759eaae716f8ce71aa524aae715e5d8ba8353282d0d07bb17b"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.4.0/trending-new-macos-x86_64.tar.gz"
+      sha256 "f08b70cf6b7f80a7bbddd5317c518ce5063b62423638d1c20ce08fd30e66b6da"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.3.0/trending-new-linux-arm64.tar.gz"
-      sha256 "2a970dbf2f51c3e34998e2f54b414b03872e53a956ddfe4aaca9ec7c36cc4070"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.4.0/trending-new-linux-arm64.tar.gz"
+      sha256 "789a1fcbe63a4f3f37fec2e95b2b95c893b18beb1382f351615c0c217f54ba55"
     end
 
     on_intel do
-      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.3.0/trending-new-linux-x86_64.tar.gz"
-      sha256 "6853d6f8c806980ff83f8a18a4c2d890ebbeeb35bc74cd1e7e3772cdc7f3755b"
+      url "https://github.com/NicolasSchuler/trending-new/releases/download/v0.4.0/trending-new-linux-x86_64.tar.gz"
+      sha256 "9fc400aa4f599cb6b2a30a026c4ec516448410adba6d4464d0ca9e3426c7a24b"
     end
   end
 
   def install
     bin.install "trending-new"
     prefix.install "THIRD_PARTY_NOTICES.md"
+    generate_completions_from_executable(bin/"trending-new", "completion")
   end
 
   test do
