@@ -1,6 +1,6 @@
 cask "rangierplatz" do
-  version "0.1.0"
-  sha256 "3b7d26f68b48792d18c57de5620435978a36e2edf770153e51d946659f53e7cb"
+  version "0.1.2"
+  sha256 "8f722c0f5cc454572ccb7814af732686adfac3ee9ce8d2c322e73c372f38a5ae"
 
   url "https://github.com/NicolasSchuler/trailer-simulator/releases/download/v#{version}/Rangierplatz-macOS-universal.dmg"
   name "Rangierplatz"
@@ -24,7 +24,7 @@ cask "rangierplatz" do
 
   caveats <<~EOS
     Rangierplatz is ad-hoc signed rather than notarized with an Apple Developer ID.
-    If macOS Gatekeeper blocks the first launch, right-click the app and choose Open,
-    or allow it in System Settings -> Privacy & Security.
+    If macOS Gatekeeper blocks the first launch, open System Settings -> Privacy & Security,
+    scroll to Security and click Open Anyway.
   EOS
 end
