@@ -1,6 +1,6 @@
 cask "rangierplatz" do
-  version "0.1.2"
-  sha256 "8f722c0f5cc454572ccb7814af732686adfac3ee9ce8d2c322e73c372f38a5ae"
+  version "0.2.0"
+  sha256 "dda5ece9a12f76ff31162177c3b75dd7b502c633889bafa4b30b7e029ae9cd66"
 
   url "https://github.com/NicolasSchuler/trailer-simulator/releases/download/v#{version}/Rangierplatz-macOS-universal.dmg"
   name "Rangierplatz"
