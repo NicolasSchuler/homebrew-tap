@@ -2,8 +2,8 @@ class Delgui < Formula
   desc "Desktop GUI for delta diffs and click-by-click interactive merging"
   homepage "https://nicolasschuler.github.io/delgui/"
   # Linux x86_64 build; the macOS builds below override it.
-  url "https://github.com/NicolasSchuler/delgui/releases/download/v0.3.1/delgui-x86_64-unknown-linux-gnu.tar.xz"
-  sha256 "68c108159ff4c3a4aa0d86297ea83569dc46985b73851a274e0079165f309b28"
+  url "https://github.com/NicolasSchuler/delgui/releases/download/v0.4.0/delgui-x86_64-unknown-linux-gnu.tar.xz"
+  sha256 "2df48b3721b12b5f5e8224d4567d172fc7c5bece8f6649f2765bb88f63741f64"
   license "MIT"
 
   livecheck do
@@ -16,13 +16,13 @@ class Delgui < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/NicolasSchuler/delgui/releases/download/v0.3.1/delgui-aarch64-apple-darwin.tar.xz"
-      sha256 "3d6d837cc730e424490c9164cc42eb615a254f0ac3e40a7f69cdef570c381ead"
+      url "https://github.com/NicolasSchuler/delgui/releases/download/v0.4.0/delgui-aarch64-apple-darwin.tar.xz"
+      sha256 "fd9b53b0ed548fa55859e4a84f915bfdde8727c82dc676b5628863d55e16c598"
     end
 
     on_intel do
-      url "https://github.com/NicolasSchuler/delgui/releases/download/v0.3.1/delgui-x86_64-apple-darwin.tar.xz"
-      sha256 "8deb60ad7af7a2c91a7698c58ffb49f9da3c63e7ee1e37628da1970b1ee87e32"
+      url "https://github.com/NicolasSchuler/delgui/releases/download/v0.4.0/delgui-x86_64-apple-darwin.tar.xz"
+      sha256 "e68131c2ad1393b1420568b9be015881a0b6f453ebdc7d19e2f46735190345f4"
     end
   end
 
